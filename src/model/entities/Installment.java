@@ -1,18 +1,21 @@
 package model.entities;
 
-import java.util.Date;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class Installment {
 
-    private Date dueDate;
+    private LocalDate dueDate;
     private Double amount;
 
-    public Installment(Date dueDate, Double amount) {
+    private static final DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+    public Installment(LocalDate dueDate, Double amount) {
         this.dueDate = dueDate;
         this.amount = amount;
     }
 
-    public Date getDueDate() {
+    public LocalDate getDueDate() {
         return dueDate;
     }
 
@@ -20,4 +23,11 @@ public class Installment {
         return amount;
     }
     //Sem setters → parcela não deve mudar depois de criada
+
+    @Override
+    public String toString() {
+        return dueDate.format(fmt)
+                + " - "
+                + String.format("%.2f", amount);
+    }
 }

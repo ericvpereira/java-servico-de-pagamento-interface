@@ -2,7 +2,6 @@ package model.entities;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class Contract {
@@ -29,13 +28,20 @@ public class Contract {
     public Double getTotalValue() {
         return totalValue;
     }
+
     // Não expõe a lista modificável
     public List<Installment> getInstallments() {
-        return Collections.unmodifiableList(installments);
+        return installments;
     }
 
-    // Forma controlada de adicionar parcelas
-    public void addInstallment(Installment installment) {
-        installments.add(installment);
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+
+        for (Installment inst : installments) {
+            sb.append(inst).append("\n");
+        }
+
+        return sb.toString();
     }
 }
